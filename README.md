@@ -1,34 +1,59 @@
-# Claude Code plugins by Mohit Kale
+# Claude Code plugins for cloud, containers and the web
 
-Six free plugins that give Claude Code practical workflows for cloud, containers, web performance, WordPress and Shopify. Add this marketplace once, then install only the ones you need.
+[![Check marketplace](https://github.com/mohitkale/claude-plugins/actions/workflows/check.yml/badge.svg)](https://github.com/mohitkale/claude-plugins/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Six free, open source plugins that teach [Claude Code](https://code.claude.com/docs/en/overview) practical workflows for Docker, Kubernetes, Google Cloud, Azure, web performance, WordPress and Shopify. Add this marketplace once, then install only what you need.
+
+## Which plugin do I need?
+
+| Your situation | Plugin | Try this first |
+| --- | --- | --- |
+| Your image is too big, a pod keeps crashing, or you need a Dockerfile, Compose file or manifest | [Docker & Kubernetes](https://github.com/mohitkale/docker-kubernetes) | `/docker-kubernetes:k8s-debug` |
+| Your bill is higher than it should be, a Cloud Run service is failing, or you need an IAM review | [Google Cloud](https://github.com/mohitkale/gcp-devkit) | `/gcp-devkit:iam-audit` |
+| You are deploying to App Service, AKS or Functions, writing Bicep, or checking who has access | [Azure](https://github.com/mohitkale/azure-devkit) | `/azure-devkit:bicep-template` |
+| Your site is slow, or its Lighthouse or Core Web Vitals scores dropped | [Web Vitals](https://github.com/mohitkale/web-vitals-auditor) | `/web-vitals-auditor:lighthouse-audit` |
+| You are building a plugin, theme or block, or a site shows a fatal error | [WordPress](https://github.com/mohitkale/wordpress-devkit) | `/wordpress-devkit:wp-debug` |
+| You are building a theme, Liquid section, Function or checkout extension | [Shopify](https://github.com/mohitkale/shopify-devkit) | `/shopify-devkit:liquid-section` |
+
+You can also describe the problem in your own words. Claude picks the right skill from the plugins you have installed.
 
 ## Install
 
-In Claude Code, add the marketplace:
+In Claude Code, add the marketplace once:
 
 ```
 /plugin marketplace add mohitkale/claude-plugins
 ```
 
-Then install a plugin from the table, for example:
+Install a plugin and load it:
 
 ```
 /plugin install docker-kubernetes@mohitkale-plugins
 /reload-plugins
 ```
 
-## Plugins
+Or do the same from your terminal:
 
-| Plugin | What it helps with | Install |
+```sh
+claude plugin marketplace add mohitkale/claude-plugins
+claude plugin install docker-kubernetes@mohitkale-plugins
+```
+
+Everything downloads over HTTPS, so you don't need a GitHub account or SSH key.
+
+## All plugins
+
+| Plugin | What it does | Install |
 | --- | --- | --- |
-| [Docker & Kubernetes](https://github.com/mohitkale/docker-kubernetes) | Safe Docker, Kubernetes, Helm, and RBAC workflows from local debugging to production-ready manifests. | `/plugin install docker-kubernetes@mohitkale-plugins` |
-| [Google Cloud](https://github.com/mohitkale/gcp-devkit) | Practical Google Cloud guidance for Terraform, Cloud Run, GKE, Firestore, IAM reviews, and incident diagnosis. | `/plugin install gcp-devkit@mohitkale-plugins` |
-| [Azure](https://github.com/mohitkale/azure-devkit) | Safer Azure workflows for Bicep, AKS, App Service, Functions, and RBAC reviews. | `/plugin install azure-devkit@mohitkale-plugins` |
-| [Web Vitals](https://github.com/mohitkale/web-vitals-auditor) | Evidence-led Lighthouse, Core Web Vitals, bundle, image, and font audits. | `/plugin install web-vitals-auditor@mohitkale-plugins` |
-| [WordPress](https://github.com/mohitkale/wordpress-devkit) | Secure WordPress scaffolding, debugging, Gutenberg, migration, and release workflows. | `/plugin install wordpress-devkit@mohitkale-plugins` |
-| [Shopify](https://github.com/mohitkale/shopify-devkit) | Workflows for Shopify themes, Liquid, Functions, Checkout UI extensions, and Admin GraphQL. | `/plugin install shopify-devkit@mohitkale-plugins` |
+| [Docker & Kubernetes](https://github.com/mohitkale/docker-kubernetes) | Write and review Dockerfiles, Compose files and Kubernetes manifests, explain image size and vulnerability fixes, audit Helm and RBAC, and debug failing containers and pods. | `/plugin install docker-kubernetes@mohitkale-plugins` |
+| [Google Cloud](https://github.com/mohitkale/gcp-devkit) | Find idle or oversized Google Cloud resources, review IAM, diagnose incidents, and write Terraform, Cloud Run, GKE and Firestore configuration. | `/plugin install gcp-devkit@mohitkale-plugins` |
+| [Azure](https://github.com/mohitkale/azure-devkit) | Deploy to Azure Container Apps and App Service, write Bicep, AKS and Functions configuration, diagnose failures and review RBAC. | `/plugin install azure-devkit@mohitkale-plugins` |
+| [Web Vitals](https://github.com/mohitkale/web-vitals-auditor) | Run Lighthouse audits, diagnose Core Web Vitals, compare reports before and after a change, and audit bundles, images and fonts. | `/plugin install web-vitals-auditor@mohitkale-plugins` |
+| [WordPress](https://github.com/mohitkale/wordpress-devkit) | Scaffold secure WordPress plugins, themes and Gutenberg blocks, diagnose fatal errors, plan migrations and check a plugin before submitting it to WordPress.org. | `/plugin install wordpress-devkit@mohitkale-plugins` |
+| [Shopify](https://github.com/mohitkale/shopify-devkit) | Build Shopify themes, Liquid sections, Functions and Checkout UI extensions, write Admin GraphQL queries and audit themes. | `/plugin install shopify-devkit@mohitkale-plugins` |
 
-Each plugin lives in its own repository, with its full guide, changelog and issue tracker. This repository only lists them.
+Each plugin has its own repository with a full guide, changelog and privacy note. None of them has a server or collects data.
 
 ## Update
 
@@ -36,9 +61,15 @@ Each plugin lives in its own repository, with its full guide, changelog and issu
 /plugin marketplace update mohitkale-plugins
 ```
 
+**Did an install fail with `Permission denied (publickey)`?** Older versions of this marketplace needed a GitHub SSH key. Run the update command above, then install again.
+
+## Is it maintained?
+
+Every Monday, and on every pull request, [a check](.github/workflows/check.yml) installs all the plugins on a clean machine and confirms that each one loads.
+
 ## Problems or ideas
 
-Open an issue in the repository of the plugin it concerns.
+Open an issue in the repository of the plugin it concerns. For problems with installing, [open one here](https://github.com/mohitkale/claude-plugins/issues).
 
 ## License
 
