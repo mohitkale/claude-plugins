@@ -51,7 +51,7 @@ Everything downloads over HTTPS, so you don't need a GitHub account or SSH key.
 | [Azure](https://github.com/mohitkale/azure-devkit) | Deploy to Azure Container Apps and App Service, write Bicep, AKS and Functions configuration, diagnose failures and review RBAC. | `/plugin install azure-devkit@mohitkale-plugins` |
 | [Web Vitals](https://github.com/mohitkale/web-vitals-auditor) | Run Lighthouse audits, diagnose Core Web Vitals, compare reports before and after a change, and audit bundles, images and fonts. | `/plugin install web-vitals-auditor@mohitkale-plugins` |
 | [WordPress](https://github.com/mohitkale/wordpress-devkit) | Scaffold secure WordPress plugins, themes and Gutenberg blocks, diagnose fatal errors, plan migrations and check a plugin before submitting it to WordPress.org. | `/plugin install wordpress-devkit@mohitkale-plugins` |
-| [Shopify](https://github.com/mohitkale/shopify-devkit) | Build Shopify themes, Liquid sections, Functions and Checkout UI extensions, write Admin GraphQL queries and audit themes. | `/plugin install shopify-devkit@mohitkale-plugins` |
+| [Shopify](https://github.com/mohitkale/shopify-devkit) | Build Shopify themes, Liquid sections, Functions and Checkout UI extensions, write Admin GraphQL queries, find deprecated API calls and audit themes. | `/plugin install shopify-devkit@mohitkale-plugins` |
 
 Each plugin has its own repository with a full guide, changelog and privacy note. None of them has a server or collects data.
 
