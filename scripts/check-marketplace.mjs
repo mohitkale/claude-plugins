@@ -29,11 +29,14 @@ async function readManifest({ name, source }) {
     return null;
   }
   const repo = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)\.git$/.exec(source?.url ?? '')?.[1];
-  if (source?.source !== 'url' || repo === undefined) {
-    report(name, 'source must be a local path or an https://github.com/<owner>/<repo>.git address');
+  // "git-subdir" installs one folder of a larger repository.
+  const folder = source?.source === 'git-subdir' ? source.path : '';
+  if (!['url', 'git-subdir'].includes(source?.source) || repo === undefined || folder === undefined) {
+    report(name, 'source must be a local path or an https://github.com/<owner>/<repo>.git address, with a "path" for git-subdir');
     return null;
   }
-  const response = await fetch(`https://raw.githubusercontent.com/${repo}/HEAD/.claude-plugin/plugin.json`, {
+  const manifestPath = [folder, '.claude-plugin/plugin.json'].filter(Boolean).join('/');
+  const response = await fetch(`https://raw.githubusercontent.com/${repo}/HEAD/${manifestPath}`, {
     signal: AbortSignal.timeout(15_000),
   });
   if (!response.ok) {
