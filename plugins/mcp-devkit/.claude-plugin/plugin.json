@@ -1,6 +1,6 @@
 {
   "name": "mcp-devkit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build, review and debug MCP servers for the current 2026-07-28 protocol. Start from a tested TypeScript template, find outdated or unsafe code, and check your MCP config for unpinned servers and exposed secrets.",
   "author": {
     "name": "Mohit Kale"

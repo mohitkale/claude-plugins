@@ -1,7 +1,7 @@
 ---
-name: debug-server
+name: debug-mcp-server
 description: Find out why an MCP server fails to connect, shows no tools, times out or returns errors, using the official MCP Inspector from the command line. Use when an MCP server is failing, disconnected, missing its tools or misbehaving in Claude Code or another client.
-argument-hint: "[server name or start command]"
+license: MIT
 ---
 
 # Debug an MCP server
@@ -43,7 +43,7 @@ Test the server without the client first. That tells you which side the problem 
 ## Common causes
 
 - **Works in a terminal but not in the client:** the client starts it with a different folder and fewer environment variables. Use absolute paths and set `env` in the config.
-- **Connects, then drops:** something writes to stdout. Run `node ${CLAUDE_PLUGIN_ROOT}/scripts/scan-server.mjs <folder>` and look for `stdout-log`.
+- **Connects, then drops:** something writes to stdout. Search the source for `console.log`, `process.stdout.write` and Python's `print(` without `file=sys.stderr`, and send those lines to stderr.
 - **Connected but no tools:** tools are registered after the server starts, or on a different instance.
 - **Works with one client only:** they use different protocol versions. Try `--protocol-era modern` and `--protocol-era legacy`.
 - **403 from a local HTTP server:** its Host or Origin check is refusing the request. Fix the allowed list. Don't remove the check.

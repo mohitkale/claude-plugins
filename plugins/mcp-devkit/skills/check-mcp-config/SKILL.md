@@ -1,20 +1,19 @@
 ---
-name: check-config
+name: check-mcp-config
 description: Check MCP client config such as .mcp.json for secrets in plain text, servers that update themselves without review, unencrypted addresses and access to the whole home folder. Use when the user asks if their MCP setup is safe, before committing .mcp.json, or after adding a server.
-argument-hint: "[config file ...]"
-allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/check-config.mjs) Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/check-config.mjs .mcp.json)
+license: MIT
 ---
 
 # Check an MCP config
 
-The script reads the file and prints names only, never a secret's value. **Use it instead of opening the file yourself**, so that secrets stay out of the conversation.
+The script reads the file and prints names only, never a secret's value. **Use it instead of opening the file yourself**, so that secrets stay out of the conversation. It needs Node.js 22.18 or later. Run it from this skill's folder with the full path of the file to check.
 
 ## Steps
 
 1. Check the project's config:
 
    ```bash
-   node ${CLAUDE_PLUGIN_ROOT}/scripts/check-config.mjs .mcp.json
+   node scripts/check-config.mjs /path/to/project/.mcp.json
    ```
 
 2. Check a personal config only if the user asks. Claude Code keeps those servers in `~/.claude.json`. Claude Desktop on macOS uses `~/Library/Application Support/Claude/claude_desktop_config.json`.
@@ -29,4 +28,4 @@ The script reads the file and prints names only, never a secret's value. **Use i
 
 ## Limits
 
-Exit code 0 means none of these patterns matched. It doesn't mean that the servers are trustworthy: the script never looks at their code. For that, use `/mcp-devkit:review-server` on the source, and read the [local server security guide](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security).
+Exit code 0 means none of these patterns matched. It doesn't mean that the servers are trustworthy: the script never looks at their code. For that, review the source with the `review-mcp-server` skill, and read the [local server security guide](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security).

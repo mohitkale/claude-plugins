@@ -5,9 +5,68 @@
     "url": "https://github.com/mohitkale"
   },
   "metadata": {
-    "description": "Claude Code plugins for Docker, Kubernetes, AWS, Google Cloud, Azure, MCP servers, web performance, WordPress and Shopify."
+    "description": "Plugins and skills for AI coding agents: launch reviews, token savings, faceless videos, Docker, Kubernetes, AWS, Google Cloud, Azure, MCP servers, web performance, WordPress and Shopify."
   },
   "plugins": [
+    {
+      "name": "vibeproof",
+      "description": "Is your vibe-coded app ready to launch? One command reviews a project or GitHub repo for security, access, payments, AI costs, scale and SEO, then gives a clear verdict.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mohitkale/vibeproof.git"
+      },
+      "homepage": "https://github.com/mohitkale/vibeproof",
+      "license": "MIT",
+      "keywords": [
+        "vibe-coding",
+        "launch-checklist",
+        "security",
+        "code-review",
+        "supabase",
+        "load-testing",
+        "seo",
+        "geo",
+        "aeo"
+      ]
+    },
+    {
+      "name": "token-stretch",
+      "description": "Make a small AI coding plan last longer: see what uses up your limit, fix the biggest cause first, and shorten long test and build output without losing failures.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mohitkale/token-stretch.git"
+      },
+      "homepage": "https://github.com/mohitkale/token-stretch",
+      "license": "MIT",
+      "keywords": [
+        "tokens",
+        "usage-limits",
+        "context",
+        "cost",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "name": "reel-studio",
+      "description": "Turn one sentence into a finished faceless or stickman video, with the script, voices, captions, thumbnail and text to post it with. Needs a local copy of Reel Studio.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mohitkale/reel-studio.git",
+        "path": "skills/make-faceless-video"
+      },
+      "homepage": "https://github.com/mohitkale/reel-studio",
+      "license": "MIT",
+      "keywords": [
+        "faceless-video",
+        "stickman",
+        "youtube-shorts",
+        "reels",
+        "tiktok",
+        "video-generation",
+        "text-to-video"
+      ]
+    },
     {
       "name": "docker-kubernetes",
       "description": "Write and review Dockerfiles, Compose files and Kubernetes manifests, explain image size and vulnerability fixes, audit Helm and RBAC, and debug failing containers and pods.",
