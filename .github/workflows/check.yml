@@ -39,5 +39,7 @@ jobs:
           for name in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
             claude plugin install "$name@mohitkale-plugins"
           done
-          claude plugin list
-          test "$(claude plugin list | grep -c 'enabled')" -eq "$(jq '.plugins | length' .claude-plugin/marketplace.json)"
+          claude plugin list | tee installed.txt
+          for name in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
+            grep -A 3 "$name@mohitkale-plugins" installed.txt | grep -q 'enabled' || { echo "::error::$name is not enabled"; exit 1; }
+          done
