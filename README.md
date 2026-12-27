@@ -53,7 +53,7 @@ Everything downloads over HTTPS, so you don't need a GitHub account or SSH key.
 | [MCP](plugins/mcp-devkit) | Build, review and debug MCP servers for the current protocol, and check your MCP config for exposed secrets and unpinned servers. | `/plugin install mcp-devkit@mohitkale-plugins` |
 | [Web Vitals](https://github.com/mohitkale/web-vitals-auditor) | Run Lighthouse audits, diagnose Core Web Vitals, compare reports before and after a change, and audit bundles, images and fonts. | `/plugin install web-vitals-auditor@mohitkale-plugins` |
 | [WordPress](https://github.com/mohitkale/wordpress-devkit) | Scaffold secure WordPress plugins, themes and Gutenberg blocks, diagnose fatal errors, plan migrations and check a plugin before submitting it to WordPress.org. | `/plugin install wordpress-devkit@mohitkale-plugins` |
-| [Shopify](https://github.com/mohitkale/shopify-devkit) | Build Shopify themes, Liquid sections, Functions and Checkout UI extensions, write Admin GraphQL queries and audit themes. | `/plugin install shopify-devkit@mohitkale-plugins` |
+| [Shopify](https://github.com/mohitkale/shopify-devkit) | Build Shopify themes, Liquid sections, Functions and Checkout UI extensions, write Admin GraphQL queries, find deprecated API calls and audit themes. | `/plugin install shopify-devkit@mohitkale-plugins` |
 
 The MCP plugin lives [in this repository](plugins/mcp-devkit), and the others have their own. Each has a full guide, changelog and privacy note. None of them has a server or collects data.
 

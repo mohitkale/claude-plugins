@@ -102,7 +102,7 @@
     },
     {
       "name": "shopify-devkit",
-      "description": "Build Shopify themes, Liquid sections, Functions and Checkout UI extensions, write Admin GraphQL queries and audit themes.",
+      "description": "Build Shopify themes, Liquid sections, Functions and Checkout UI extensions, write Admin GraphQL queries, find deprecated API calls and audit themes.",
       "source": {
         "source": "url",
         "url": "https://github.com/mohitkale/shopify-devkit.git"
