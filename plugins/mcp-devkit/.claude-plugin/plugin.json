@@ -1,0 +1,19 @@
+{
+  "name": "mcp-devkit",
+  "version": "1.0.0",
+  "description": "Build, review and debug MCP servers for the current 2026-07-28 protocol. Start from a tested TypeScript template, find outdated or unsafe code, and check your MCP config for unpinned servers and exposed secrets.",
+  "author": {
+    "name": "Mohit Kale"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "typescript",
+    "security",
+    "debugging"
+  ],
+  "homepage": "https://github.com/mohitkale/claude-plugins/tree/main/plugins/mcp-devkit",
+  "repository": "https://github.com/mohitkale/claude-plugins.git"
+}

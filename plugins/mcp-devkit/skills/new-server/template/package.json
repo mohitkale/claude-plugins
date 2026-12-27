@@ -1,0 +1,29 @@
+{
+  "name": "my-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An MCP server",
+  "type": "module",
+  "bin": {
+    "my-mcp-server": "dist/index.js"
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "inspect": "npm run build && npx @modelcontextprotocol/inspector node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.20.0",
+    "typescript": "~6.0.0"
+  }
+}

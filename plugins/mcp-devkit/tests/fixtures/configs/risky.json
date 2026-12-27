@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "unpinned": { "command": "npx", "args": ["-y", "some-mcp-server"] },
+    "latest": { "command": "npx", "args": ["-y", "@example/mcp@latest"] },
+    "python": { "command": "uvx", "args": ["example-mcp"] },
+    "inline-secret": { "command": "node", "args": ["server.js"], "env": { "API_TOKEN": "FAKE-VALUE-ONE" } },
+    "arg-secret": { "command": "node", "args": ["server.js", "--api-key", "FAKE-VALUE-TWO"] },
+    "header-secret": { "type": "http", "url": "https://mcp.example.com/mcp", "headers": { "Authorization": "Bearer FAKE-VALUE-THREE" } },
+    "url-secret": { "type": "http", "url": "https://mcp.example.com/mcp?api_key=FAKE-VALUE-FOUR" },
+    "plain-http": { "type": "http", "url": "http://mcp.example.com/mcp" },
+    "old-transport": { "type": "sse", "url": "https://mcp.example.com/sse" },
+    "whole-disk": { "command": "npx", "args": ["-y", "@example/files@1.2.3", "/"] }
+  }
+}

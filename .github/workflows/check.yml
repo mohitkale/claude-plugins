@@ -22,6 +22,28 @@ jobs:
           node-version: 24
       - run: node scripts/check-marketplace.mjs
 
+  mcp-devkit:
+    name: MCP plugin tests and server template
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test plugins/mcp-devkit/tests/plugin.test.mjs
+      - name: Install, test and build a server from the template
+        run: |
+          cp -R plugins/mcp-devkit/skills/new-server/template "$RUNNER_TEMP/server"
+          cd "$RUNNER_TEMP/server"
+          npm install
+          npm run typecheck
+          npm test
+          npm run build
+
   install:
     name: Install every plugin on a clean machine
     runs-on: ubuntu-latest
@@ -39,7 +61,7 @@ jobs:
           for name in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
             claude plugin install "$name@mohitkale-plugins"
           done
-          claude plugin list | tee installed.txt
+          claude plugin list --json | tee installed.json
           for name in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
-            grep -A 3 "$name@mohitkale-plugins" installed.txt | grep -q 'enabled' || { echo "::error::$name is not enabled"; exit 1; }
+            jq -e --arg id "$name@mohitkale-plugins" 'any(.[]; .id == $id and .enabled)' installed.json > /dev/null || { echo "::error::$name is not enabled"; exit 1; }
           done

@@ -5,7 +5,7 @@
     "url": "https://github.com/mohitkale"
   },
   "metadata": {
-    "description": "Claude Code plugins for Docker, Kubernetes, Google Cloud, Azure, web performance, WordPress and Shopify."
+    "description": "Claude Code plugins for Docker, Kubernetes, Google Cloud, Azure, MCP servers, web performance, WordPress and Shopify."
   },
   "plugins": [
     {
@@ -115,6 +115,20 @@
         "shopify-functions",
         "checkout-ui",
         "graphql"
+      ]
+    },
+    {
+      "name": "mcp-devkit",
+      "description": "Build, review and debug MCP servers for the current protocol, and check your MCP config for exposed secrets and unpinned servers.",
+      "source": "./plugins/mcp-devkit",
+      "homepage": "https://github.com/mohitkale/claude-plugins/tree/main/plugins/mcp-devkit",
+      "license": "MIT",
+      "keywords": [
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "security",
+        "debugging"
       ]
     }
   ]
