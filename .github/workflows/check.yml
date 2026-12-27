@@ -1,0 +1,45 @@
+name: Check marketplace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1' # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/check-marketplace.mjs
+
+  install:
+    name: Install every plugin on a clean machine
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code
+      - run: claude plugin validate .
+      - name: Add the marketplace and install each plugin
+        run: |
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          for name in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
+            claude plugin install "$name@mohitkale-plugins"
+          done
+          claude plugin list | tee installed.txt
+          for name in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
+            grep -A 3 "$name@mohitkale-plugins" installed.txt | grep -q 'enabled' || { echo "::error::$name is not enabled"; exit 1; }
+          done
