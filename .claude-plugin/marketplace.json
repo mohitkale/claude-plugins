@@ -5,7 +5,7 @@
     "url": "https://github.com/mohitkale"
   },
   "metadata": {
-    "description": "Claude Code plugins for Docker, Kubernetes, Google Cloud, Azure, MCP servers, web performance, WordPress and Shopify."
+    "description": "Claude Code plugins for Docker, Kubernetes, AWS, Google Cloud, Azure, MCP servers, web performance, WordPress and Shopify."
   },
   "plugins": [
     {
@@ -44,6 +44,27 @@
         "gke",
         "iam",
         "cost"
+      ]
+    },
+    {
+      "name": "aws-devkit",
+      "description": "Audit IAM and S3 for risky access, debug Lambda, ECS and EKS, write Terraform and CDK, and confirm the account and Region before any command changes AWS.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mohitkale/aws-devkit.git"
+      },
+      "homepage": "https://github.com/mohitkale/aws-devkit",
+      "license": "MIT",
+      "keywords": [
+        "aws",
+        "terraform",
+        "aws-cdk",
+        "aws-lambda",
+        "ecs",
+        "eks",
+        "iam",
+        "s3",
+        "cloudwatch"
       ]
     },
     {

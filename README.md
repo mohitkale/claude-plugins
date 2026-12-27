@@ -3,7 +3,7 @@
 [![Check marketplace](https://github.com/mohitkale/claude-plugins/actions/workflows/check.yml/badge.svg)](https://github.com/mohitkale/claude-plugins/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Seven free, open source plugins that teach [Claude Code](https://code.claude.com/docs/en/overview) practical workflows for Docker, Kubernetes, Google Cloud, Azure, MCP servers, web performance, WordPress and Shopify. Add this marketplace once, then install only what you need.
+Eight free, open source plugins that teach [Claude Code](https://code.claude.com/docs/en/overview) practical workflows for Docker, Kubernetes, AWS, Google Cloud, Azure, MCP servers, web performance, WordPress and Shopify. Add this marketplace once, then install only what you need.
 
 ## Which plugin do I need?
 
@@ -11,6 +11,7 @@ Seven free, open source plugins that teach [Claude Code](https://code.claude.com
 | --- | --- | --- |
 | Your image is too big, a pod keeps crashing, or you need a Dockerfile, Compose file or manifest | [Docker & Kubernetes](https://github.com/mohitkale/docker-kubernetes) | `/docker-kubernetes:k8s-debug` |
 | Your bill is higher than it should be, a Cloud Run service is failing, or you need an IAM review | [Google Cloud](https://github.com/mohitkale/gcp-devkit) | `/gcp-devkit:iam-audit` |
+| You want to know whether an IAM role or S3 bucket is too open, or why a Lambda, ECS or EKS workload fails | [AWS](https://github.com/mohitkale/aws-devkit) | `/aws-devkit:iam-audit` |
 | You are deploying to App Service, AKS or Functions, writing Bicep, or checking who has access | [Azure](https://github.com/mohitkale/azure-devkit) | `/azure-devkit:bicep-template` |
 | You are building an MCP server, one will not connect, or you want to check your MCP config for secrets | [MCP](plugins/mcp-devkit) | `/mcp-devkit:check-config` |
 | Your site is slow, or its Lighthouse or Core Web Vitals scores dropped | [Web Vitals](https://github.com/mohitkale/web-vitals-auditor) | `/web-vitals-auditor:lighthouse-audit` |
@@ -49,6 +50,7 @@ Everything downloads over HTTPS, so you don't need a GitHub account or SSH key.
 | --- | --- | --- |
 | [Docker & Kubernetes](https://github.com/mohitkale/docker-kubernetes) | Write and review Dockerfiles, Compose files and Kubernetes manifests, explain image size and vulnerability fixes, audit Helm and RBAC, and debug failing containers and pods. | `/plugin install docker-kubernetes@mohitkale-plugins` |
 | [Google Cloud](https://github.com/mohitkale/gcp-devkit) | Find idle or oversized Google Cloud resources, review IAM, diagnose incidents, and write Terraform, Cloud Run, GKE and Firestore configuration. | `/plugin install gcp-devkit@mohitkale-plugins` |
+| [AWS](https://github.com/mohitkale/aws-devkit) | Audit IAM and S3 for risky access, debug Lambda, ECS and EKS, write Terraform and CDK, and confirm the account and Region before any command changes AWS. | `/plugin install aws-devkit@mohitkale-plugins` |
 | [Azure](https://github.com/mohitkale/azure-devkit) | Deploy to Azure Container Apps and App Service, write Bicep, AKS and Functions configuration, diagnose failures and review RBAC. | `/plugin install azure-devkit@mohitkale-plugins` |
 | [MCP](plugins/mcp-devkit) | Build, review and debug MCP servers for the current protocol, and check your MCP config for exposed secrets and unpinned servers. | `/plugin install mcp-devkit@mohitkale-plugins` |
 | [Web Vitals](https://github.com/mohitkale/web-vitals-auditor) | Run Lighthouse audits, diagnose Core Web Vitals, compare reports before and after a change, and audit bundles, images and fonts. | `/plugin install web-vitals-auditor@mohitkale-plugins` |
