@@ -1,0 +1,105 @@
+{
+  "name": "mohitkale-plugins",
+  "owner": {
+    "name": "Mohit Kale",
+    "url": "https://github.com/mohitkale"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for cloud, containers, web performance, WordPress and Shopify."
+  },
+  "plugins": [
+    {
+      "name": "docker-kubernetes",
+      "description": "Safe Docker, Kubernetes, Helm, and RBAC workflows from local debugging to production-ready manifests.",
+      "source": {
+        "source": "github",
+        "repo": "mohitkale/docker-kubernetes"
+      },
+      "homepage": "https://github.com/mohitkale/docker-kubernetes",
+      "license": "MIT",
+      "keywords": [
+        "docker",
+        "kubernetes",
+        "helm",
+        "rbac"
+      ]
+    },
+    {
+      "name": "gcp-devkit",
+      "description": "Practical Google Cloud guidance for Terraform, Cloud Run, GKE, Firestore, IAM reviews, and incident diagnosis.",
+      "source": {
+        "source": "github",
+        "repo": "mohitkale/gcp-devkit"
+      },
+      "homepage": "https://github.com/mohitkale/gcp-devkit",
+      "license": "MIT",
+      "keywords": [
+        "gcp",
+        "terraform",
+        "cloud-run",
+        "gke"
+      ]
+    },
+    {
+      "name": "azure-devkit",
+      "description": "Safer Azure workflows for Bicep, AKS, App Service, Functions, and RBAC reviews.",
+      "source": {
+        "source": "github",
+        "repo": "mohitkale/azure-devkit"
+      },
+      "homepage": "https://github.com/mohitkale/azure-devkit",
+      "license": "MIT",
+      "keywords": [
+        "azure",
+        "bicep",
+        "aks",
+        "rbac"
+      ]
+    },
+    {
+      "name": "web-vitals-auditor",
+      "description": "Evidence-led Lighthouse, Core Web Vitals, bundle, image, and font audits.",
+      "source": {
+        "source": "github",
+        "repo": "mohitkale/web-vitals-auditor"
+      },
+      "homepage": "https://github.com/mohitkale/web-vitals-auditor",
+      "license": "MIT",
+      "keywords": [
+        "performance",
+        "lighthouse",
+        "web-vitals"
+      ]
+    },
+    {
+      "name": "wordpress-devkit",
+      "description": "Secure WordPress scaffolding, debugging, Gutenberg, migration, and release workflows.",
+      "source": {
+        "source": "github",
+        "repo": "mohitkale/wordpress-devkit"
+      },
+      "homepage": "https://github.com/mohitkale/wordpress-devkit",
+      "license": "MIT",
+      "keywords": [
+        "wordpress",
+        "php",
+        "gutenberg"
+      ]
+    },
+    {
+      "name": "shopify-devkit",
+      "description": "Workflows for Shopify themes, Liquid, Functions, Checkout UI extensions, and Admin GraphQL.",
+      "source": {
+        "source": "github",
+        "repo": "mohitkale/shopify-devkit"
+      },
+      "homepage": "https://github.com/mohitkale/shopify-devkit",
+      "license": "MIT",
+      "keywords": [
+        "shopify",
+        "liquid",
+        "checkout-ui"
+      ]
+    }
+  ]
+}
