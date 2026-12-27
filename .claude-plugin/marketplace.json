@@ -5,12 +5,12 @@
     "url": "https://github.com/mohitkale"
   },
   "metadata": {
-    "description": "Claude Code plugins for cloud, containers, web performance, WordPress and Shopify."
+    "description": "Claude Code plugins for Docker, Kubernetes, Google Cloud, Azure, web performance, WordPress and Shopify."
   },
   "plugins": [
     {
       "name": "docker-kubernetes",
-      "description": "Safe Docker, Kubernetes, Helm, and RBAC workflows from local debugging to production-ready manifests.",
+      "description": "Write and review Dockerfiles, Compose files and Kubernetes manifests, explain image size and vulnerability fixes, audit Helm and RBAC, and debug failing containers and pods.",
       "source": {
         "source": "url",
         "url": "https://github.com/mohitkale/docker-kubernetes.git"
@@ -21,12 +21,15 @@
         "docker",
         "kubernetes",
         "helm",
-        "rbac"
+        "rbac",
+        "dockerfile",
+        "docker-compose",
+        "image-size"
       ]
     },
     {
       "name": "gcp-devkit",
-      "description": "Practical Google Cloud guidance for Terraform, Cloud Run, GKE, Firestore, IAM reviews, and incident diagnosis.",
+      "description": "Find idle or oversized Google Cloud resources, review IAM, diagnose incidents, and write Terraform, Cloud Run, GKE and Firestore configuration.",
       "source": {
         "source": "url",
         "url": "https://github.com/mohitkale/gcp-devkit.git"
@@ -35,14 +38,17 @@
       "license": "MIT",
       "keywords": [
         "gcp",
+        "google-cloud",
         "terraform",
         "cloud-run",
-        "gke"
+        "gke",
+        "iam",
+        "cost"
       ]
     },
     {
       "name": "azure-devkit",
-      "description": "Safer Azure workflows for Bicep, AKS, App Service, Functions, and RBAC reviews.",
+      "description": "Deploy to Azure Container Apps and App Service, write Bicep, AKS and Functions configuration, diagnose failures and review RBAC.",
       "source": {
         "source": "url",
         "url": "https://github.com/mohitkale/azure-devkit.git"
@@ -53,12 +59,14 @@
         "azure",
         "bicep",
         "aks",
+        "container-apps",
+        "azure-functions",
         "rbac"
       ]
     },
     {
       "name": "web-vitals-auditor",
-      "description": "Evidence-led Lighthouse, Core Web Vitals, bundle, image, and font audits.",
+      "description": "Run Lighthouse audits, diagnose Core Web Vitals, compare reports before and after a change, and audit bundles, images and fonts.",
       "source": {
         "source": "url",
         "url": "https://github.com/mohitkale/web-vitals-auditor.git"
@@ -68,12 +76,16 @@
       "keywords": [
         "performance",
         "lighthouse",
-        "web-vitals"
+        "web-vitals",
+        "core-web-vitals",
+        "lcp",
+        "inp",
+        "cls"
       ]
     },
     {
       "name": "wordpress-devkit",
-      "description": "Secure WordPress scaffolding, debugging, Gutenberg, migration, and release workflows.",
+      "description": "Scaffold secure WordPress plugins, themes and Gutenberg blocks, diagnose fatal errors, plan migrations and check a plugin before submitting it to WordPress.org.",
       "source": {
         "source": "url",
         "url": "https://github.com/mohitkale/wordpress-devkit.git"
@@ -83,12 +95,14 @@
       "keywords": [
         "wordpress",
         "php",
-        "gutenberg"
+        "gutenberg",
+        "security",
+        "wordpress-plugin"
       ]
     },
     {
       "name": "shopify-devkit",
-      "description": "Workflows for Shopify themes, Liquid, Functions, Checkout UI extensions, and Admin GraphQL.",
+      "description": "Build Shopify themes, Liquid sections, Functions and Checkout UI extensions, write Admin GraphQL queries, find deprecated API calls and audit themes.",
       "source": {
         "source": "url",
         "url": "https://github.com/mohitkale/shopify-devkit.git"
@@ -98,7 +112,9 @@
       "keywords": [
         "shopify",
         "liquid",
-        "checkout-ui"
+        "shopify-functions",
+        "checkout-ui",
+        "graphql"
       ]
     }
   ]
