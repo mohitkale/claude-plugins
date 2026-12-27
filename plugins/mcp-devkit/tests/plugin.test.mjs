@@ -7,8 +7,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = (...parts) => join(root, 'tests', 'fixtures', ...parts);
+const scripts = {
+  'check-config.mjs': join(root, 'skills', 'check-mcp-config', 'scripts', 'check-config.mjs'),
+  'scan-server.mjs': join(root, 'skills', 'review-mcp-server', 'scripts', 'scan-server.mjs'),
+};
 const run = (script, ...args) => {
-  const { status, stdout, stderr } = spawnSync(process.execPath, [join(root, 'scripts', script), ...args], { encoding: 'utf8' });
+  const { status, stdout, stderr } = spawnSync(process.execPath, [scripts[script], ...args], { encoding: 'utf8' });
   return { status, output: stdout + stderr };
 };
 
@@ -45,7 +49,7 @@ test('scanner finds outdated and unsafe code', () => {
 });
 
 test('scanner accepts current code, including our own template', () => {
-  for (const folder of [fixture('clean-server'), join(root, 'skills', 'new-server', 'template')]) {
+  for (const folder of [fixture('clean-server'), join(root, 'skills', 'new-mcp-server', 'template')]) {
     const { status, output } = run('scan-server.mjs', folder);
     assert.equal(status, 0, output);
   }
@@ -56,15 +60,29 @@ test('scanner does not call an empty or missing folder clean', () => {
   assert.equal(run('scan-server.mjs', fixture('nope')).status, 2);
 });
 
-test('skills have a description and point at files that exist', () => {
+const allowedFields = ['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'];
+
+test('every skill works in any agent, from its own folder', () => {
   for (const name of readdirSync(join(root, 'skills'))) {
-    const text = readFileSync(join(root, 'skills', name, 'SKILL.md'), 'utf8');
-    assert.match(text, new RegExp(`^---\\nname: ${name}\\ndescription: .{60,}`), name);
-    for (const [, path] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)) assert.ok(existsSync(join(root, path)), `${name}: ${path}`);
+    const folder = join(root, 'skills', name);
+    const text = readFileSync(join(folder, 'SKILL.md'), 'utf8');
+    assert.match(text, new RegExp(`^---\\nname: ${name}\\ndescription: .{60,1024}\\n`), name);
+    const front = text.split('\n---\n')[0];
+    for (const [, field] of front.matchAll(/^([\w-]+):/gm)) assert.ok(allowedFields.includes(field), `${name}: ${field}`);
+    assert.doesNotMatch(text, /\$ARGUMENTS|\$\{?CLAUDE_|\/mcp-devkit:/, name);
+    for (const [, path] of text.matchAll(/node (scripts\/[\w.-]+)/g)) assert.ok(existsSync(join(folder, path)), `${name}: ${path}`);
+  }
+});
+
+test('old command names lead to skills that exist', () => {
+  for (const file of readdirSync(join(root, 'commands'))) {
+    const [, skill] = readFileSync(join(root, 'commands', file), 'utf8').match(/Use the `([\w-]+)` skill/);
+    assert.ok(existsSync(join(root, 'skills', skill, 'SKILL.md')), `${file}: ${skill}`);
   }
 });
 
 test('version matches the changelog', () => {
   const { version } = JSON.parse(readFileSync(join(root, '.claude-plugin', 'plugin.json'), 'utf8'));
+  assert.equal(JSON.parse(readFileSync(join(root, 'plugin.json'), 'utf8')).version, version);
   assert.match(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'), new RegExp(`^## \\[${version}\\]`, 'm'));
 });

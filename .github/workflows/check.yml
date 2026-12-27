@@ -37,7 +37,7 @@ jobs:
       - run: node --test plugins/mcp-devkit/tests/plugin.test.mjs
       - name: Install, test and build a server from the template
         run: |
-          cp -R plugins/mcp-devkit/skills/new-server/template "$RUNNER_TEMP/server"
+          cp -R plugins/mcp-devkit/skills/new-mcp-server/template "$RUNNER_TEMP/server"
           cd "$RUNNER_TEMP/server"
           npm install
           npm run typecheck

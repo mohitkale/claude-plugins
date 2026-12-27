@@ -1,16 +1,16 @@
 ---
-name: new-server
-description: Create a new MCP server in TypeScript from a tested template, using the current SDK and the 2026-07-28 protocol. Use when the user wants to build an MCP server, expose an API, database or script to Claude as tools, or start an MCP project.
-argument-hint: "[what the server should do]"
+name: new-mcp-server
+description: Create a new MCP server in TypeScript from a tested template, using the current SDK and the 2026-07-28 protocol. Use when the user wants to build an MCP server, expose an API, database or script to an AI agent as tools, or start an MCP project.
+license: MIT
 ---
 
 # Create an MCP server
 
-Build a small server that works, then grow it. The template in `${CLAUDE_PLUGIN_ROOT}/skills/new-server/template` has two example tools, a stdio entry point and tests that call the server through a real client.
+Build a small server that works, then grow it. The `template` folder next to this file has two example tools, a stdio entry point and tests that call the server through a real client.
 
 ## Before you write anything
 
-1. Work out from `$ARGUMENTS` which system the server talks to and which tasks the user wants done. Ask only if you can't tell.
+1. Work out from the request which system the server talks to and which tasks the user wants done. Ask only if you can't tell.
 2. Propose the tools, at most five to start with. For each one give the name, what it does, its inputs and whether it changes anything. Let the user correct the list.
 3. Choose the transport. Use stdio for a server that runs on the user's machine. Use Streamable HTTP for one that several people connect to, and read [the HTTP guide](https://ts.sdk.modelcontextprotocol.io/v2/serving/http) first: the handler checks no Host, Origin or token by itself.
 4. For Python, don't adapt this template. Follow the [official Python SDK](https://github.com/modelcontextprotocol/python-sdk) and apply the tool rules below.
@@ -29,7 +29,7 @@ Build a small server that works, then grow it. The template in `${CLAUDE_PLUGIN_
    npx @modelcontextprotocol/inspector --cli node dist/index.js --method tools/list
    ```
 
-8. Show the command that adds it to Claude Code, and let the user run it:
+8. Show how to add it to the user's agent, and let them do it. For Claude Code:
 
    ```bash
    claude mcp add my-server -- node /absolute/path/to/dist/index.js
